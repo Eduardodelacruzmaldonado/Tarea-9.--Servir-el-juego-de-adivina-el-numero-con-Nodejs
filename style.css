@@ -1,0 +1,136 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.game-container {
+    text-align: center;
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.numbers {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.number-item {
+    width: 60px;
+    height: 60px;
+    background-color: #3498db;
+    color: white;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    cursor: grab;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none; 
+}
+
+.number-item:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.number-item.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.number-item.guessed {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+.drop-zone {
+    width: 300px;
+    height: 150px;
+    border: 3px dashed #bdc3c7;
+    border-radius: 10px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    color: #7f8c8d;
+}
+
+.drop-zone.drag-over {
+    background-color: #ecf0f1;
+    border-color: #3498db;
+}
+
+.drop-zone.success {
+    background-color: #2ecc71;
+    border-color: #27ae60;
+    color: white;
+    animation: bounce 0.5s ease;
+}
+
+.drop-zone.failure {
+    background-color: #e74c3c;
+    border-color: #c0392b;
+    color: white;
+    animation: shake 0.5s ease;
+}
+
+.info {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.restart-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.restart-btn:hover {
+    background-color: #e67e22;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
